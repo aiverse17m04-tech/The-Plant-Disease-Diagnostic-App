@@ -6,15 +6,17 @@ Plant diseases can devastate crops and home gardens if they are not caught early
 
 **Semester project, AI Methods course.** The full report is in `report/` (see Section X of the report for how it maps to the course criteria).
 
+**Run it in your browser:** [Open LeafGuard_demo.ipynb in Google Colab](https://colab.research.google.com/github/aiverse17m04-tech/The-Plant-Disease-Diagnostic-App/blob/main/LeafGuard_demo.ipynb) and click Runtime → Run all (about 6–10 minutes).
+
 ## Results at a glance (test set, 855 images, 38 classes)
 
 | Model | Accuracy | Macro-F1 | Top-3 accuracy | Healthy vs diseased |
 |---|---|---|---|---|
-| Baseline: colour histogram + Logistic Regression | 78.1% | 0.779 | 93.0% | 94.6% |
-| Proposed: colour + texture features + SVM (RBF) | **92.6%** | **0.926** | 97.5% | 98.0% |
-| Proposed + data augmentation (used in the app) | 90.1% | 0.901 | 97.5% | 97.8% |
+| Baseline: colour histogram + Logistic Regression | 56.5% | 0.558 | 80.1% | 86.7% |
+| Proposed: colour + texture features + SVM (RBF) | **91.0%** | **0.910** | 98.2% | 97.8% |
+| Proposed + data augmentation (used in the app) | 88.0% | 0.879 | 97.4% | 97.3% |
 
-Main finding: both models lose most of their accuracy on photos that do not look like the lab images they were trained on (dim light, a different white balance, blur). Training on augmented "field-like" copies of the images recovers much of it (for example dim light: 37% → 79%), so the app uses that model. See report Section VII.
+Main finding: both models lose most of their accuracy on photos that do not look like the lab images they were trained on (dim light, a different white balance, blur). Training on augmented "field-like" copies of the images recovers much of it (for example dim light: 40% → 74%), so the app uses that model. See report Section VII.
 
 ## Quick start
 
